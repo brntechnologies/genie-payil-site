@@ -1,0 +1,159 @@
+---
+---
+
+<form class="form" id="waitlist-form" data-waitlist-form novalidate>
+  <div
+    class="form-banner warn"
+    data-form-status
+    role="status"
+    aria-live="polite"
+  >
+    Checking whether the waitlist is open…
+  </div>
+
+  <div class="form-grid">
+    <p class="hp" aria-hidden="true">
+      <label>
+        Company website
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </label>
+    </p>
+
+    <div class="field" data-field="parentName">
+      <label for="parentName">Your name</label>
+      <input
+        id="parentName"
+        name="parentName"
+        type="text"
+        autocomplete="name"
+        maxlength="60"
+        required
+      />
+      <p class="error-text" data-error hidden></p>
+    </div>
+
+    <div class="form-grid two">
+      <div class="field" data-field="email">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          maxlength="120"
+          required
+        />
+        <p class="error-text" data-error hidden></p>
+      </div>
+      <div class="field" data-field="phone">
+        <label for="phone">Phone <span class="optional">(optional)</span></label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          maxlength="20"
+        />
+        <p class="hint">Include the country code if you can, for example +91…</p>
+        <p class="error-text" data-error hidden></p>
+      </div>
+    </div>
+
+    <div class="form-grid two">
+      <div class="field" data-field="city">
+        <label for="city">City</label>
+        <input
+          id="city"
+          name="city"
+          type="text"
+          autocomplete="address-level2"
+          maxlength="80"
+          required
+        />
+        <p class="error-text" data-error hidden></p>
+      </div>
+      <div class="field" data-field="childrenCount">
+        <label for="childrenCount">Number of children</label>
+        <input
+          id="childrenCount"
+          name="childrenCount"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="6"
+          value="1"
+          required
+        />
+        <p class="hint">From 1 to 6.</p>
+        <p class="error-text" data-error hidden></p>
+      </div>
+    </div>
+
+    <fieldset class="grades" data-field="childGrades">
+      <legend class="legend">Child's grade(s)</legend>
+      <p class="hint">
+        Tick every grade you would like us to consider. Grades 5 and 7 are open
+        in the first beta. Other grades help us plan what comes next.
+      </p>
+      <p class="grade-group-label">Open in the first beta</p>
+      <div class="checks">
+        <label><input type="checkbox" name="childGrades" value="5" /> Grade 5</label>
+        <label><input type="checkbox" name="childGrades" value="7" /> Grade 7</label>
+      </div>
+      <p class="grade-group-label">Coming later, still welcome on this form</p>
+      <div class="checks checks-later">
+        <label><input type="checkbox" name="childGrades" value="1" /> Grade 1</label>
+        <label><input type="checkbox" name="childGrades" value="2" /> Grade 2</label>
+        <label><input type="checkbox" name="childGrades" value="3" /> Grade 3</label>
+        <label><input type="checkbox" name="childGrades" value="4" /> Grade 4</label>
+        <label><input type="checkbox" name="childGrades" value="6" /> Grade 6</label>
+        <label><input type="checkbox" name="childGrades" value="8" /> Grade 8</label>
+        <label><input type="checkbox" name="childGrades" value="9" /> Grade 9</label>
+        <label><input type="checkbox" name="childGrades" value="10" /> Grade 10</label>
+        <label><input type="checkbox" name="childGrades" value="11" /> Grade 11</label>
+        <label><input type="checkbox" name="childGrades" value="12" /> Grade 12</label>
+      </div>
+      <p class="error-text" data-error hidden></p>
+    </fieldset>
+
+    <div class="field" data-field="school">
+      <label for="school">School or organisation <span class="optional">(optional)</span></label>
+      <input
+        id="school"
+        name="school"
+        type="text"
+        maxlength="80"
+        autocomplete="organization"
+      />
+      <p class="error-text" data-error hidden></p>
+    </div>
+
+    <div class="field" data-field="consent">
+      <label class="consent">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>
+          I am a parent or legal guardian, I am at least 18, and I agree that
+          Genie Payil may store these details to contact me about the beta. I
+          have read the <a href="/privacy/">Privacy policy</a>.
+        </span>
+      </label>
+      <p class="error-text" data-error hidden></p>
+    </div>
+
+    <button class="btn btn-gold" type="submit" data-submit>
+      Request a beta place
+    </button>
+    <p class="hint">
+      A place is not guaranteed. We will not ask for a password or payment on
+      this form. If we cannot reach the waitlist just now, your details stay on
+      this page and are not stored elsewhere.
+    </p>
+  </div>
+</form>

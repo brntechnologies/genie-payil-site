@@ -1,0 +1,59 @@
+# Genie Payil static site — Apache rules for Hostinger shared hosting.
+# Safe to upload into public_html alongside index.html.
+
+# HTTPS (Hostinger also offers a Force HTTPS toggle in hPanel; either is fine)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Directory indexes off
+Options -Indexes
+
+# Custom 404
+ErrorDocument 404 /404.html
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-XSS-Protection "0"
+  # Keep noindex while privacy and terms are drafts pending legal review. Remove this line only after that review, for a public launch.
+  Header always set X-Robots-Tag "noindex, nofollow"
+  # Allow this site's own config.js and assets; no third-party scripts are used.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'"
+</IfModule>
+
+# MIME
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/javascript .js
+</IfModule>
+
+# Cache static assets. HTML stays short so config.js and copy updates show up quickly.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+
+# config.js must not be cached long — operators edit it on the server to enable the form
+<IfModule mod_headers.c>
+  <Files "config.js">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </Files>
+</IfModule>
+
+# Compress
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>

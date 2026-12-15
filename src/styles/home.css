@@ -1,0 +1,179 @@
+/* Home page sections. Site-wide tokens and components are in global.css. */
+
+section { padding: 4.5rem 0; }
+.section-head { display: grid; gap: 0.75rem; margin-bottom: 2.25rem; }
+.section-head .lead { max-width: 58ch; }
+
+/* Hero: one short paragraph, two actions, Genie waving on a warm glow. */
+/* The hero starts behind the floating header so its glow is not cut off at the top. */
+.hero { margin-top: -4.7rem; padding: 6.7rem 0 4rem; background: radial-gradient(60% 70% at 82% 30%, #fdeaa8 0, transparent 70%), linear-gradient(var(--cream), #fbf1dd); }
+.hero-grid { display: grid; gap: 1.5rem; align-items: center; }
+.hero-copy { display: grid; gap: 1.1rem; justify-items: start; }
+.hero-copy .kicker { color: var(--maroon); font-weight: 800; }
+.hero-copy .btn-row { margin-top: 0.4rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.chips li { padding: 0.4rem 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-weight: 700; font-size: 0.92rem; }
+.hero-art { position: relative; justify-self: center; width: min(26rem, 88%); display: grid; gap: 0.75rem; }
+.hero-art .glow { position: absolute; inset: 4% 6% 22%; background: radial-gradient(circle, #ffe58a, transparent 68%); filter: blur(10px); }
+.hero-art .genie { position: relative; width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(11, 45, 107, 0.2)); animation: genie-float 5s ease-in-out infinite; }
+@keyframes genie-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+/* Callouts sit under Genie on phones (so they never cover the face) and beside it on wide screens. */
+.callouts { position: relative; display: grid; gap: 0.6rem; margin-bottom: 1rem; list-style: none; margin: 0; padding: 0; }
+.callouts li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0.65rem 0.9rem; box-shadow: var(--shadow); font-weight: 800; font-size: 0.92rem; line-height: 1.3; }
+.callouts li span { display: block; font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+@media (min-width: 30rem) { .callouts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 56rem) {
+  .hero { padding: 8.2rem 0 5rem; }
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 2rem; }
+  .hero-art { width: min(27rem, 100%); }
+  /* Callouts stay in their own row under Genie, lightly staggered, so they can never cover the face or the text column. */
+  .callouts li:last-child { transform: translateY(0.9rem); }
+}
+
+/* "See a lesson": the one bold move. Real app screens on a deep-blue band, under the hero. */
+.lesson-band { background: var(--blue); color: #fff; }
+.lesson-band h2, .lesson-band h3 { color: #fff; }
+.lesson-band .lead { color: var(--on-blue); }
+.phones { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.4rem 1.25rem 1.5rem; margin-inline: -1.25rem; list-style: none; -webkit-overflow-scrolling: touch; }
+.phones li { flex: 0 0 min(15rem, 68vw); scroll-snap-align: center; }
+.phone-frame { margin: 0; background: #101b36; border-radius: 34px; padding: 9px; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.6); }
+.phone-frame img { border-radius: 26px; width: 100%; height: auto; background: #17264a; }
+.phone-cap { color: var(--on-blue); font-weight: 700; font-size: 0.95rem; text-align: center; padding: 0.7rem 0.25rem 0; }
+.lesson-note { margin-top: 0.5rem; color: var(--on-blue); font-size: 0.9rem; }
+@media (min-width: 56rem) {
+  .phones { justify-content: center; overflow: visible; margin-inline: 0; padding-inline: 0; gap: 2rem; }
+  .phones li:nth-child(2) { transform: translateY(-1.1rem); }
+}
+
+/* How it works: numbered steps on a connecting rail (21st.dev how-it-works pattern). The numbers are a real sequence. */
+.steps { display: grid; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 1.9rem 4rem; }
+.steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font: 800 1.1rem var(--font); box-shadow: 0 0 0 6px var(--cream); }
+.steps li::after { content: ""; position: absolute; left: 1.3rem; top: 2.75rem; bottom: 0; width: 2px; background: var(--line); }
+.steps li:last-child::after { display: none; }
+.steps h3 { margin-bottom: 0.35rem; }
+.steps p { color: var(--muted); }
+@media (min-width: 56rem) {
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .steps li { padding: 4rem 0 0; }
+  .steps li::after { left: 3.5rem; right: -1.5rem; top: 1.3rem; bottom: auto; width: auto; height: 2px; }
+}
+
+/* Bento: five reasons, tiles of different sizes (21st.dev bento-grid pattern). */
+.bento { display: grid; gap: 0.9rem; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); display: grid; gap: 0.5rem; align-content: start; transition: transform 0.2s var(--ease); }
+.tile p { color: var(--muted); }
+.tile-clue { background: var(--blue); border-color: var(--blue); color: #fff; grid-template-columns: 1fr; }
+.tile-clue h3 { color: #fff; }
+.tile-clue p { color: var(--on-blue); }
+.tile-clue img { width: 7.5rem; height: auto; justify-self: end; margin-top: -0.5rem; }
+.sample-clue { background: rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 0.85rem 1rem; color: #fff; font-size: 0.97rem; }
+.sample-clue b { color: var(--gold); }
+.tile-gold { background: var(--warn-bg); border-color: #f1dc9b; }
+@media (hover: hover) { .tile:hover { transform: translateY(-3px); } }
+@media (min-width: 48rem) {
+  .bento { grid-template-columns: repeat(6, 1fr); }
+  .tile { grid-column: span 2; }
+  .tile-clue { grid-column: span 4; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-items: center; }
+  .tile-clue > div { grid-column: 1; }
+  .tile-clue img { grid-column: 2; grid-row: 1 / span 2; width: 9rem; margin: 0; }
+}
+
+/* Subjects: Grade 5 / Grade 7 switch with no script (radio buttons + sibling selectors). */
+.subjects { background: var(--cream-2); }
+.grade-tabs { border: 0; margin: 0; padding: 0; min-width: 0; }
+.grade-tabs > input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.tabbar { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+.tabbar label { min-height: 44px; padding: 0 1.4rem; display: inline-flex; align-items: center; border-radius: 999px; border: 2px solid var(--blue); font-weight: 800; cursor: pointer; background: transparent; transition: background-color 0.16s var(--ease), color 0.16s var(--ease); }
+#grade-5:checked ~ .tabbar label[for="grade-5"], #grade-7:checked ~ .tabbar label[for="grade-7"] { background: var(--blue); color: #fff; }
+#grade-5:focus-visible ~ .tabbar label[for="grade-5"], #grade-7:focus-visible ~ .tabbar label[for="grade-7"] { outline: 3px solid var(--maroon); outline-offset: 3px; }
+.grade-panel { display: none; list-style: none; margin: 0; padding: 0; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+#grade-5:checked ~ .panel-5, #grade-7:checked ~ .panel-7 { display: grid; }
+.subject-row { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: grid; gap: 0.5rem; align-content: space-between; }
+.subject-row strong { display: block; font-size: 1.05rem; color: var(--ink); }
+.book-line { display: block; color: var(--muted); font-size: 0.93rem; line-height: 1.4; }
+.book-pub { display: block; font-size: 0.85rem; opacity: 0.85; }
+.tag { justify-self: start; display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; font-weight: 800; font-size: 0.875rem; line-height: 1.4; }
+.tag-live { background: var(--ok-bg); color: var(--ok); }
+.tag-partial { background: var(--warn-bg); color: var(--warn); }
+.tag-soon { background: #eceff4; color: #3f4b66; }
+.tag-checked { background: var(--soft); color: var(--blue); }
+.subjects-foot { margin-top: 1.25rem; display: grid; gap: 1rem; }
+.updated { font-size: 0.9rem; color: var(--muted); }
+.status-legend { display: grid; gap: 0.5rem; margin: 0; }
+.status-legend-item { display: grid; gap: 0.2rem 0.75rem; align-items: start; }
+.status-legend dd { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.status-legend dt { margin: 0; }
+@media (min-width: 48rem) { .status-legend-item { grid-template-columns: 15rem 1fr; } }
+.later-note { margin-top: 1.5rem; background: #fff; border: 1px dashed #b9c6e2; border-radius: var(--radius); padding: 1rem 1.2rem; display: grid; gap: 0.35rem; }
+
+/* Our name: a short story, kept quiet. */
+.name-band { display: grid; gap: 1.5rem; align-items: center; }
+.name-band .tamil-line { font-family: var(--font-ta); font-weight: 700; color: var(--maroon); }
+.name-band img { border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.name-copy { display: grid; gap: 0.8rem; }
+@media (min-width: 56rem) { .name-band { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+/* Safety tiles */
+.safe { display: grid; gap: 0.9rem; }
+.safe article { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.4rem; display: grid; gap: 0.4rem; align-content: start; }
+.safe p { color: var(--muted); }
+@media (min-width: 48rem) { .safe { grid-template-columns: repeat(2, 1fr); } }
+
+/* After the beta: roadmap cards, deliberately without prices (none announced). */
+.road { display: grid; gap: 0.9rem; }
+.road article { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; display: grid; gap: 0.5rem; align-content: start; }
+.road article.now { border: 2px solid var(--gold); box-shadow: var(--shadow); }
+.road .when { justify-self: start; background: var(--soft); border-radius: 999px; padding: 0.15rem 0.75rem; font-weight: 800; font-size: 0.85rem; }
+.road ul { margin: 0.2rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.road li { margin: 0.2rem 0; }
+.schools-note { margin-top: 1.25rem; color: var(--muted); }
+@media (min-width: 48rem) { .road { grid-template-columns: repeat(3, 1fr); } }
+
+/* FAQ accordion with no script: native details (21st.dev accordion look). */
+.faq { display: grid; gap: 0.6rem; max-width: 50rem; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.faq summary { list-style: none; cursor: pointer; min-height: 56px; padding: 0.85rem 3.4rem 0.85rem 1.2rem; font-weight: 800; position: relative; display: flex; align-items: center; color: var(--ink); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 1.2rem; font-size: 1.6rem; line-height: 1; transition: transform 0.2s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details > p { padding: 0 1.2rem 1.15rem; color: var(--muted); }
+
+/* Final call to action: blue panel with a three-field first step. The full form (same endpoint and fields) follows. */
+.cta-panel { background: linear-gradient(135deg, var(--blue), var(--ink)); color: #fff; border-radius: 28px; padding: 2rem 1.4rem; display: grid; gap: 1.5rem; position: relative; overflow: hidden; }
+.cta-panel h2 { color: #fff; }
+.cta-panel p { color: var(--on-blue); }
+.cta-copy { display: grid; gap: 0.9rem; align-content: center; justify-items: start; }
+.cta-copy img { width: 10rem; height: auto; }
+.teaser { display: grid; gap: 0.8rem; background: #fff; color: var(--blue); padding: 1.3rem; border-radius: var(--radius-lg); }
+.teaser label { font-weight: 800; font-size: 0.92rem; display: grid; gap: 0.3rem; }
+.teaser input { font: inherit; min-height: 48px; padding: 0.55rem 0.85rem; border: 1.5px solid #cfc6b8; border-radius: 12px; background: var(--cream); color: var(--ink); width: 100%; }
+.teaser input:focus { outline: none; border-color: var(--blue); box-shadow: var(--focus); background: #fff; }
+.teaser .hint { color: var(--muted); font-size: 0.85rem; }
+@media (min-width: 56rem) { .cta-panel { grid-template-columns: 1fr 1fr; padding: 3rem; gap: 3rem; } }
+
+/* Full waitlist form section */
+.beta-grid { display: grid; gap: 2rem; align-items: start; }
+.beta-copy { display: grid; gap: 0.9rem; }
+.beta-copy ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.beta-copy li { margin: 0.3rem 0; }
+@media (min-width: 56rem) { .beta-grid { grid-template-columns: 0.9fr 1.1fr; gap: 3rem; } .beta-copy { position: sticky; top: 6.5rem; } }
+
+.legend-title { font-weight: 800; color: var(--ink); margin-top: 0.5rem; }
+
+/* Soft motion. Hero entrance is pure CSS (works without JS). Scroll reveals are added by /js/site.js only when it runs,
+   so content is always visible without JS. Both are switched off for prefers-reduced-motion.
+   Uses the individual `translate` property so it never fights the other transforms on these elements. */
+/* Starts at 2% opacity, not 0: a fully transparent start delays the browser's Largest Contentful Paint (measured: mobile perf 98 -> 100 with this). */
+@keyframes rise-in { from { opacity: 0.02; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *, .hero-art { animation: rise-in 0.42s var(--ease) backwards; }
+  .hero-copy > :nth-child(2) { animation-delay: 40ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 80ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 110ms; }
+  .hero-copy > :nth-child(5) { animation-delay: 140ms; }
+  .hero-copy > :nth-child(6) { animation-delay: 170ms; }
+  .hero-art { animation-delay: 150ms; animation-duration: 0.45s; }
+  .reveal { opacity: 0; translate: 0 16px; transition: opacity 0.5s var(--ease), translate 0.5s var(--ease), transform 0.2s var(--ease); transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms; }
+  .reveal.is-in { opacity: 1; translate: 0 0; }
+}

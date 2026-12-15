@@ -6,4 +6,8 @@ dist/
 !.env.example
 .DS_Store
 *.log
-.hostinger/
+.vscode/
+genie-payil-site.zip
+__pycache__/
+website-dist.zip
+check-results.json

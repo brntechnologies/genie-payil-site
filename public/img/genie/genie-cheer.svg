@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 2 256 252" width="256" height="252" role="img" aria-label="Genie, the Genie Payil tutor">
+<defs>
+  <radialGradient id="gn-skin" cx="38%" cy="28%" r="78%"><stop offset="0" stop-color="#b9ecff"></stop><stop offset=".45" stop-color="#66c0f7"></stop><stop offset="1" stop-color="#2b74cf"></stop></radialGradient>
+  <radialGradient id="gn-body" cx="40%" cy="25%" r="85%"><stop offset="0" stop-color="#9edcff"></stop><stop offset=".5" stop-color="#4ea7ef"></stop><stop offset="1" stop-color="#2463bd"></stop></radialGradient>
+  <linearGradient id="gn-arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fcdfb"></stop><stop offset="1" stop-color="#3b8be0"></stop></linearGradient>
+  <radialGradient id="gn-hand" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#b4e8ff"></stop><stop offset="1" stop-color="#3f8fe2"></stop></radialGradient>
+  <linearGradient id="gn-tail" x1="0" y1="0" x2="0" y2="1" d="M122 220 C 118 252, 159.31612560664362 262, 155.58967536398617 280 C 144.9835457034323 296, 169.9835457034323 304, 181.9835457034323 296 C 169.9835457034323 300, 169.31612560664362 288, 176.6580628033218 268 C 186 250, 182 232, 178 220 Z"><stop offset="0" stop-color="#4ea7ef"></stop><stop offset=".7" stop-color="#8fd6ff" stop-opacity=".85"></stop><stop offset="1" stop-color="#c9efff" stop-opacity="0"></stop></linearGradient>
+  <linearGradient id="gn-vest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6cff"></stop><stop offset="1" stop-color="#5a35c9"></stop></linearGradient>
+  <linearGradient id="gn-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".5" stop-color="#ffcb45"></stop><stop offset="1" stop-color="#e08a12"></stop></linearGradient>
+  <linearGradient id="gn-hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4fa8"></stop><stop offset="1" stop-color="#16225e"></stop></linearGradient>
+  <radialGradient id="gn-white" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".8" stop-color="#eef3fb"></stop><stop offset="1" stop-color="#c9d6ea"></stop></radialGradient>
+  <radialGradient id="gn-iris" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#e6a85a"></stop><stop offset=".55" stop-color="#9a5a22"></stop><stop offset="1" stop-color="#3e200b"></stop></radialGradient>
+  <radialGradient id="gn-cheek" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7fa8" stop-opacity=".55"></stop><stop offset="1" stop-color="#ff7fa8" stop-opacity="0"></stop></radialGradient>
+  <radialGradient id="gn-shine" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".6"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
+  <radialGradient id="gn-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a1a0a" stop-opacity=".38"></stop><stop offset="1" stop-color="#2a1a0a" stop-opacity="0"></stop></radialGradient>
+  <radialGradient id="gn-occl" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#103a7a" stop-opacity=".35"></stop><stop offset="1" stop-color="#103a7a" stop-opacity="0"></stop></radialGradient>
+  <radialGradient id="gn-mouth" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#7a1d3e"></stop><stop offset="1" stop-color="#3b0a1d"></stop></radialGradient>
+  <clipPath id="gn-eye-l"><ellipse cx="0" cy="0" rx="19" ry="22"></ellipse></clipPath>
+  <clipPath id="gn-eye-r"><ellipse cx="0" cy="0" rx="19" ry="22"></ellipse></clipPath>
+  <clipPath id="gn-mclip"><path id="gn-mclip-path" d="M-19.5 -5.099993887413278 C-10.73 -1.87 10.73 -1.87 19.5 -5.099993887413278 C12.68 4.00 -12.68 4.00 -19.5 -5.099993887413278Z"></path></clipPath>
+</defs>
+<ellipse id="gn-ground" cx="150" cy="312" rx="62" ry="9" fill="url(#gn-shadow)" transform="translate(150 312) scale(1.000 1) translate(-150 -312)" opacity="1.000"></ellipse>
+<g id="gn-root" transform="translate(150 236.83850343918053) scale(0.9998 1.0003) translate(-150 -236)">
+  <g id="gn-tailg"><path id="gn-tail" fill="url(#gn-tail)"></path></g>
+  <path d="M104 200 C 96 160, 204 160, 196 200 C 194 236, 106 236, 104 200 Z" fill="url(#gn-body)"></path>
+  <path d="M104 200 C 103 186, 118 174, 131 172 L 138 226 C 120 226, 106 220, 104 200 Z" fill="url(#gn-vest)"></path>
+  <path d="M196 200 C 197 186, 182 174, 169 172 L 162 226 C 180 226, 194 220, 196 200 Z" fill="url(#gn-vest)"></path>
+  <path d="M131 172 L 138 226 M169 172 L 162 226" stroke="url(#gn-gold)" stroke-width="3.5" stroke-linecap="round" fill="none"></path>
+  <path d="M110 214 Q150 236 190 214" stroke="url(#gn-gold)" stroke-width="7" stroke-linecap="round" fill="none"></path>
+  <ellipse cx="150" cy="196" rx="18" ry="12" fill="url(#gn-shine)" opacity=".5"></ellipse>
+  <g id="gn-head" transform="translate(0.22 0.31) rotate(-0.36 150 170)">
+    <ellipse cx="150" cy="176" rx="40" ry="10" fill="url(#gn-occl)"></ellipse>
+    <g id="gn-ear-l"><path d="M86 118 C 62 104, 52 92, 50 84 C 66 88, 82 98, 92 108 Z" fill="url(#gn-skin)"></path><path d="M84 112 C 70 103, 62 96, 58 90 C 70 94, 80 100, 88 106 Z" fill="#2f7ed6" opacity=".45"></path><circle cx="78" cy="122" r="7" fill="none" stroke="url(#gn-gold)" stroke-width="3"></circle></g>
+    <g id="gn-ear-r"><path d="M214 118 C 238 104, 248 92, 250 84 C 234 88, 218 98, 208 108 Z" fill="url(#gn-skin)"></path><path d="M216 112 C 230 103, 238 96, 242 90 C 230 94, 220 100, 212 106 Z" fill="#2f7ed6" opacity=".45"></path></g>
+    <ellipse cx="150" cy="114" rx="70" ry="64" fill="url(#gn-skin)"></ellipse>
+    <path d="M196 64 C 222 82, 228 120, 212 152" stroke="#e6f8ff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"></path>
+    <ellipse cx="124" cy="70" rx="30" ry="15" fill="url(#gn-shine)" transform="rotate(-18 124 70)"></ellipse>
+    <g id="gn-knot" transform="rotate(2.96 150 54)"><path d="M150 54 C 136 36, 146 14, 166 12 C 158 22, 160 34, 172 40 C 164 52, 156 54, 150 54 Z" fill="url(#gn-hair)"></path><path d="M152 46 C 148 34, 154 24, 162 20" stroke="#6f86e0" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"></path></g>
+    <rect x="132" y="48" width="36" height="10" rx="5" fill="url(#gn-gold)"></rect>
+    <circle cx="150" cy="53" r="4.5" fill="#ff5c8a"></circle><circle cx="148.6" cy="51.6" r="1.4" fill="#fff" opacity=".8"></circle>
+    <ellipse cx="104" cy="140" rx="17" ry="11" fill="url(#gn-cheek)"></ellipse>
+    <ellipse cx="196" cy="140" rx="17" ry="11" fill="url(#gn-cheek)"></ellipse>
+    <g id="gn-eye-l" transform="translate(122 110)">
+    <ellipse cx="0" cy="3" rx="22" ry="25" fill="#1f5fb8" opacity=".22"></ellipse>
+    <ellipse cx="0" cy="0" rx="19" ry="22" fill="url(#gn-white)"></ellipse>
+    <g clip-path="url(#gn-eye-l)">
+      <g id="gn-iris-l" transform="translate(0.52 0.86)"><circle r="12.5" fill="url(#gn-iris)"></circle><circle r="12.5" fill="none" stroke="#2a1405" stroke-width="1.5" opacity=".6"></circle><circle id="gn-pupil-l" r="7.40" fill="#140903"></circle>
+        <circle cx="4.6" cy="-5" r="3.8" fill="#fff"></circle><circle cx="-4" cy="4.4" r="1.7" fill="#fff" opacity=".85"></circle></g>
+      <ellipse cx="0" cy="-22" rx="22" ry="9" fill="#123a7a" opacity=".18"></ellipse>
+      <g id="gn-lid-l" transform="translate(0 1.53)"><rect x="-24" y="-74" width="48" height="52" fill="#5cb6f4"></rect><path d="M-21 -22 Q0 -16 21 -22" stroke="#163b85" stroke-width="3.2" fill="none" stroke-linecap="round"></path></g>
+      <g id="gn-lidlo-l" transform="translate(0 -6.76)"><rect x="-24" y="22" width="48" height="40" fill="#5ab2f2"></rect><path d="M-19 22 Q0 26 19 22" stroke="#2c6cc4" stroke-width="1.6" fill="none" opacity=".6"></path></g>
+    </g>
+  </g><g id="gn-eye-r" transform="translate(178 110)">
+    <ellipse cx="0" cy="3" rx="22" ry="25" fill="#1f5fb8" opacity=".22"></ellipse>
+    <ellipse cx="0" cy="0" rx="19" ry="22" fill="url(#gn-white)"></ellipse>
+    <g clip-path="url(#gn-eye-r)">
+      <g id="gn-iris-r" transform="translate(0.52 0.86)"><circle r="12.5" fill="url(#gn-iris)"></circle><circle r="12.5" fill="none" stroke="#2a1405" stroke-width="1.5" opacity=".6"></circle><circle id="gn-pupil-r" r="7.40" fill="#140903"></circle>
+        <circle cx="4.6" cy="-5" r="3.8" fill="#fff"></circle><circle cx="-4" cy="4.4" r="1.7" fill="#fff" opacity=".85"></circle></g>
+      <ellipse cx="0" cy="-22" rx="22" ry="9" fill="#123a7a" opacity=".18"></ellipse>
+      <g id="gn-lid-r" transform="translate(0 1.53)"><rect x="-24" y="-74" width="48" height="52" fill="#5cb6f4"></rect><path d="M-21 -22 Q0 -16 21 -22" stroke="#163b85" stroke-width="3.2" fill="none" stroke-linecap="round"></path></g>
+      <g id="gn-lidlo-r" transform="translate(0 -6.76)"><rect x="-24" y="22" width="48" height="40" fill="#5ab2f2"></rect><path d="M-19 22 Q0 26 19 22" stroke="#2c6cc4" stroke-width="1.6" fill="none" opacity=".6"></path></g>
+    </g>
+  </g>
+    <path id="gn-brow-l" d="M-15 3 Q0 -6 15 1" stroke="#1b2c6e" stroke-width="6" stroke-linecap="round" fill="none" transform="translate(120 73.00) rotate(2.00)"></path>
+    <path id="gn-brow-r" d="M-15 1 Q0 -6 15 3" stroke="#1b2c6e" stroke-width="6" stroke-linecap="round" fill="none" transform="translate(180 73.00) rotate(-2.00)"></path>
+    <ellipse cx="150" cy="134" rx="10" ry="7" fill="#3d8ee3" opacity=".55"></ellipse>
+    <ellipse cx="147" cy="131.5" rx="4" ry="2.2" fill="#e8f9ff" opacity=".7"></ellipse>
+    <g id="gn-mouth" transform="translate(150 154)">
+      <path id="gn-mouth-in" fill="url(#gn-mouth)" d="M-19.5 -5.099993887413278 C-10.73 -1.87 10.73 -1.87 19.5 -5.099993887413278 C12.68 4.00 -12.68 4.00 -19.5 -5.099993887413278Z" opacity="0"></path>
+      <g clip-path="url(#gn-mclip)">
+        <ellipse id="gn-tongue" cx="0" cy="2.00" rx="11.70" ry="7" fill="#ff6f93"></ellipse>
+        <rect id="gn-teeth" x="-30" y="-8.87" width="60" height="3.00" rx="2" fill="#fbfdff"></rect>
+        <rect id="gn-teeth-lo" x="-30" y="2.00" width="60" height="5" rx="2" fill="#eef4fb" opacity="0.00"></rect>
+      </g>
+      <path id="gn-lip" fill="none" stroke="#1d4f9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M-20.5 -6.099993887413278 C-9.75 3.7949972493359754 9.75 3.7949972493359754 20.5 -6.099993887413278"></path>
+      <path id="gn-lip-shine" fill="none" stroke="#e6f8ff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" d="M-6.824999999999999 7.20 Q0 8.60 6.824999999999999 7.20" opacity="0"></path>
+    </g>
+  </g>
+  <g id="gn-arm-l"><path id="gn-armp-l" stroke="url(#gn-arm)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M106 196 Q87.1 158.5 77.3 119.7"></path>
+    <g id="gn-hand-l" transform="translate(77.3 119.7) rotate(-4.9)"><ellipse cx="0" cy="0" rx="13" ry="12" fill="url(#gn-hand)"></ellipse><ellipse id="gn-thumb-l" cx="2" cy="-11" rx="5" ry="7.5" fill="url(#gn-hand)" transform="rotate(-35)"></ellipse>
+    <path d="M-6 3 Q0 6 6 3" stroke="#2f73c9" stroke-width="1.4" fill="none" opacity=".55"></path></g></g><g id="gn-arm-r"><path id="gn-armp-r" stroke="url(#gn-arm)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M194 196 Q212.9 158.5 222.7 119.7"></path>
+    <g id="gn-hand-r" transform="translate(222.7 119.7) rotate(4.9)"><ellipse cx="0" cy="0" rx="13" ry="12" fill="url(#gn-hand)"></ellipse><ellipse id="gn-thumb-r" cx="2" cy="-11" rx="5" ry="7.5" fill="url(#gn-hand)" transform="rotate(35)"></ellipse>
+    <path d="M-6 3 Q0 6 6 3" stroke="#2f73c9" stroke-width="1.4" fill="none" opacity=".55"></path></g></g>
+  <g id="gn-sparkles" opacity="0.36" transform="translate(150 120) scale(0.954) translate(-150 -120)"><path class="gn-spark" transform="translate(70 60)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#ffe27a"></path><path class="gn-spark" transform="translate(236 52)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#ffffff"></path><path class="gn-spark" transform="translate(252 150)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#ffb547"></path><path class="gn-spark" transform="translate(52 150)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#ffffff"></path><path class="gn-spark" transform="translate(150 20)" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#ffe27a"></path></g>
+  <g id="gn-think" opacity="0"><circle cx="232" cy="58" r="5" fill="#fff"></circle><circle cx="246" cy="40" r="7" fill="#fff"></circle><circle cx="262" cy="20" r="10" fill="#fff"></circle></g>
+</g></svg>

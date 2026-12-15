@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "Page not found — Genie Payil";
+const description = "That page is not on the Genie Payil website. Please go back to the homepage.";
+---
+
+<Base title={title} description={description} path="/404.html">
+  <Header />
+  <main id="main" class="wrap page-404">
+    <p class="eyebrow">404</p>
+    <h1>This page is not here.</h1>
+    <p class="lead">
+      The link may be mistyped, or the page may have moved. The Genie Payil
+      homepage, privacy policy and terms are still available.
+    </p>
+    <div class="btn-row" style="justify-content: center;">
+      <a class="btn btn-gold" href="/">Go to the homepage</a>
+      <a class="btn btn-ghost" href="/#waitlist">Join the waitlist</a>
+    </div>
+  </main>
+  <Footer />
+</Base>

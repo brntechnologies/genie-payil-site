@@ -1,0 +1,4 @@
+# Preview build: do not index. Before a public launch, switch this to Allow
+# and add the sitemap line, and build with PUBLIC_INDEX=1.
+User-agent: *
+Disallow: /

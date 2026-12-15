@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+const { title, description, path } = Astro.props;
+const site = Astro.site ? Astro.site.origin : "https://payil.brn.co.in";
+const canonical = path && path !== "/404.html" ? new URL(path, site).href : undefined;
+const ogImage = new URL("/img/og/og.png", site).href;
+const noindex = import.meta.env.PUBLIC_INDEX !== "1";
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow" />
+    )}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/nunito-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Genie Payil" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Genie Payil wordmark and companion mascot. Learn, Practice, Excel. Built for a brighter future." />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {path === "/" && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "Genie Payil",
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web browser",
+        description,
+        inLanguage: "en-IN",
+        offers: {
+          "@type": "Offer",
+          availability: "https://schema.org/LimitedAvailability",
+          description: "Limited family beta. No payment is taken on this website.",
+        },
+        audience: {
+          "@type": "EducationalAudience",
+          educationalRole: "student",
+        },
+        creator: {
+          "@type": "Organization",
+          name: "BRN Technologies",
+          url: "https://brn.co.in/",
+        },
+      })} />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+    <script is:inline src="/config.js"></script>
+    <script is:inline src="/js/site.js?v=20261214b" defer></script>
+  </body>
+</html>

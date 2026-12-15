@@ -1,0 +1,29 @@
+---
+// Floating pill navigation (21st.dev navbar-1 look, ported to plain Astro + CSS).
+// The mobile menu button is wired by /js/site.js (same-origin script, CSP-safe).
+const home = Astro.props.home ?? false;
+const prefix = home ? "" : "/";
+---
+
+<header class="site-header">
+  <div class="nav-pill">
+    <a class="logo" href="/" aria-label="Genie Payil home">
+      <img src="/img/brand/logo-primary.svg" width="122" height="96" alt="Genie Payil" />
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
+      <span class="icon-open" aria-hidden="true">☰</span>
+      <span class="icon-close" aria-hidden="true">✕</span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="nav" id="site-nav" data-nav aria-label="Main">
+      <div class="nav-links">
+        <a href={`${prefix}#how-it-works`}>How it works</a>
+        <a href={`${prefix}#see-a-lesson`}>See a lesson</a>
+        <a href={`${prefix}#subjects`}>Subjects</a>
+        <a href={`${prefix}#safety`}>Safety</a>
+        <a href={`${prefix}#faq`}>FAQ</a>
+      </div>
+      <a class="btn btn-gold" href={`${prefix}#join`}>Join the waitlist</a>
+    </nav>
+  </div>
+</header>
