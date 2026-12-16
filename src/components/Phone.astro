@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string;
+  srcSm?: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  eager?: boolean;
+}
+const { src, srcSm, alt, width = 780, height = 1688, eager = false } = Astro.props;
+---
+
+<figure class="phone">
+  <img
+    src={srcSm || src}
+    srcset={srcSm ? `${srcSm} 520w, ${src} 780w` : undefined}
+    sizes="(max-width: 600px) 260px, 296px"
+    width={width}
+    height={height}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : undefined}
+  />
+</figure>

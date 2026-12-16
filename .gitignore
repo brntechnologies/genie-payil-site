@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vscode/
+genie-payil-site.zip
+__pycache__/
+website-dist.zip
+check-results.json

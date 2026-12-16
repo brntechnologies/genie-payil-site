@@ -1,0 +1,177 @@
+{
+  "_comment": "One source for the public 'Supported books' list on payil.brn.co.in. Titles and publishers only, taken from the app's book catalogue at live release 54833ad8 (src/books/catalogue.js and the seeded books/chapter_lessons tables). Status follows the app's availability rule: a book is available when at least one linked lesson is published. Never copy textbook text here.",
+  "lastUpdated": "2026-12-08",
+  "lastUpdatedLabel": "8 December 2026",
+  "statusWords": [
+    "Available (teacher check pending)",
+    "In teacher review",
+    "Coming soon",
+    "Teacher checked"
+  ],
+  "statusLegend": [
+    {
+      "status": "Available (teacher check pending)",
+      "meaning": "Your child can open these lessons in the beta today. A teacher has not certified every lesson yet."
+    },
+    {
+      "status": "In teacher review",
+      "meaning": "The lessons are written and a teacher is checking them. They open for children after approval."
+    },
+    {
+      "status": "Coming soon",
+      "meaning": "Planned, but not part of the first beta yet."
+    },
+    {
+      "status": "Teacher checked",
+      "meaning": "A teacher has certified the lessons."
+    }
+  ],
+  "entries": [
+    {
+      "id": "g5-maths",
+      "grade": 5,
+      "subject": "Maths",
+      "books": [
+        {
+          "title": "Together with e-Mathematics Buzz 5",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of this book, or confirm it should stay hidden.",
+      "status": "Available (teacher check pending)"
+    },
+    {
+      "id": "g5-science",
+      "grade": 5,
+      "subject": "Science",
+      "books": [
+        {
+          "title": "Together with e-Science 5",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of this book, or confirm it should stay hidden.",
+      "status": "Available (teacher check pending)"
+    },
+    {
+      "id": "g5-social-studies",
+      "grade": 5,
+      "subject": "Social Studies",
+      "books": [
+        {
+          "title": "Together with e-Social Studies 5",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of this book, or confirm it should stay hidden.",
+      "status": "Available (teacher check pending)"
+    },
+    {
+      "id": "g5-english",
+      "grade": 5,
+      "subject": "English",
+      "books": [
+        {
+          "title": "Revised New Oxford Modern English 5",
+          "publisher": "Oxford University Press India",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of this book, or confirm it should stay hidden.",
+      "status": "In teacher review"
+    },
+    {
+      "id": "g5-hindi",
+      "grade": 5,
+      "subject": "Hindi",
+      "books": [],
+      "editionTodo": "TODO(Anthony): name the Hindi book if it is offered later.",
+      "status": "Coming soon"
+    },
+    {
+      "id": "g7-maths",
+      "grade": 7,
+      "subject": "Maths",
+      "books": [
+        {
+          "title": "Together with e-Mathematics Buzz 7, Part I",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        },
+        {
+          "title": "Together with e-Mathematics Buzz 7, Part II",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of these books, or confirm they should stay hidden.",
+      "status": "Available (teacher check pending)"
+    },
+    {
+      "id": "g7-science",
+      "grade": 7,
+      "subject": "Science",
+      "books": [
+        {
+          "title": "Together with e-Science 7",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of this book, or confirm it should stay hidden.",
+      "status": "Available (teacher check pending)"
+    },
+    {
+      "id": "g7-social-science",
+      "grade": 7,
+      "subject": "Social Science",
+      "books": [
+        {
+          "title": "Together with e-Social Science 7, Part I",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        },
+        {
+          "title": "Together with e-Social Science 7, Part II",
+          "publisher": "Rachna Sagar Pvt. Ltd.",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of these books, or confirm they should stay hidden.",
+      "status": "Available (teacher check pending)"
+    },
+    {
+      "id": "g7-english",
+      "grade": 7,
+      "subject": "English",
+      "books": [
+        {
+          "title": "Revised New Oxford Modern English 7",
+          "publisher": "Oxford University Press India",
+          "edition": null
+        }
+      ],
+      "editionTodo": "TODO(Anthony): add the edition/year of this book, or confirm it should stay hidden.",
+      "status": "Available (teacher check pending)"
+    },
+    {
+      "id": "g7-computer-science",
+      "grade": 7,
+      "subject": "Computer Science",
+      "books": [],
+      "editionTodo": "TODO(Anthony): name the Grade 7 Computer Science book if it is offered later.",
+      "status": "Coming soon"
+    },
+    {
+      "id": "g7-hindi",
+      "grade": 7,
+      "subject": "Hindi",
+      "books": [],
+      "editionTodo": "TODO(Anthony): name the Hindi book if it is offered later.",
+      "status": "Coming soon"
+    }
+  ]
+}

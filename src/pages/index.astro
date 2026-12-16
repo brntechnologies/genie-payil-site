@@ -1,0 +1,490 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WaitlistForm from "../components/WaitlistForm.astro";
+import catalogue from "../data/launch-catalogue.json";
+import "../styles/home.css";
+
+// Status word -> chip colour class. The words themselves come from launch-catalogue.json.
+const statusClass = {
+  "Available (teacher check pending)": "tag-live",
+  "In teacher review": "tag-partial",
+  "Coming soon": "tag-soon",
+  "Teacher checked": "tag-checked",
+};
+const gradesOnPage = [5, 7];
+
+const title = "Genie Payil — an AI tutor for Indian school children";
+const description =
+  "Genie Payil is an AI tutor from BRN Technologies for Indian school children, starting with a family beta for Grades 5 and 7. A short placement check sets the right starting lesson. Clues, not answers handed over. Voice, a parent dashboard, and no ads.";
+
+// FAQ copy lives here so the accordion below stays one small loop.
+const faq: [string, string][] = [
+  [
+    "What is Genie Payil?",
+    "Genie Payil is an AI tutor from BRN Technologies for Indian school children. A friendly tutor guides structured lessons, helps when a child is stuck, and can read the lines aloud. Parents can request a place in a limited family beta."
+  ],
+  [
+    "Which grades and subjects are available now?",
+    "The first beta is for Grades 5 and 7. The books and the status of each subject are listed in the subjects section above. Grade 5 English is in teacher review. Grade 7 Computer Science is coming soon. Hindi, Grade 8 and further grades are planned next. You can still name other grades on the form."
+  ],
+  [
+    "What is the placement check?",
+    "The first time a child opens a subject, they get a short set of questions on what they already know. That sets their starting lesson. Earlier lessons are marked skipped, so they can begin where they need the practice."
+  ],
+  [
+    "What happens after I join the waitlist?",
+    "We store your request so we can consider your family. Once we approve a family, we personally send the parent an invite link, for example on WhatsApp or by message. Email updates are coming later. You set a password, give parental consent, and add each child with a unique PIN. Your child can then begin, starting with the placement check in each subject. You can follow progress on the parent dashboard. A place is not guaranteed, and invites are sent only when a seat is available."
+  ],
+  [
+    "How do parents log in?",
+    "After you accept an invite and set a password, you sign in on the Genie Payil app as the parent. From there you open the parent dashboard, manage each child’s profile and PIN, and let the child start a lesson. This website does not have a parent login of its own. The app is currently in a private family beta."
+  ],
+  [
+    "What does Payil mean?",
+    "Payil comes from Tamil and is close to the words for learning and practice. We kept it in the name as a nod to our founders’ heritage. The product itself is for every learner we can serve well. It is not limited to one language community."
+  ],
+  [
+    "Which curriculum do you follow?",
+    "We follow the CBSE syllabus, practised through the school books your child uses. Subjects and grades roll out progressively. We cite official curricula for alignment. We do not copy textbook passages."
+  ],
+  [
+    "Is the beta free? Is there a paid plan?",
+    "No payment is taken on this website, and we have not announced a public price. Once we approve a family, we personally send the parent an invite link, for example on WhatsApp or by message, and tell them what the beta includes. Email updates are coming later. A free practice version, without the AI tutor, and optional Super Learner plans are on the roadmap. A place is not guaranteed."
+  ],
+  [
+    "How will you use the details I submit?",
+    "Only to consider your family for the beta and to contact you about it. We will not sell this information or use it for advertising. Please see the Privacy policy for the full detail."
+  ],
+  [
+    "Can a school join the beta?",
+    "The first beta is for families, through parents. Schools and other organisations are welcome to express interest in the same form. Classroom onboarding is planned for a later stage and is not available yet."
+  ],
+  [
+    "Is Genie Payil a replacement for school or a teacher?",
+    "No. It is a practice companion to sit alongside school work. It does not grade official exams, issue certificates, or replace a teacher or parent."
+  ]
+];
+---
+
+<Base title={title} description={description} path="/">
+  <Header home={true} />
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Learn • Practice • Excel</p>
+          <h1>A tutor that starts your child at the right lesson.</h1>
+          <p class="lead">
+            Genie Payil is an AI tutor from BRN Technologies for Indian school children. It follows the CBSE
+            syllabus through the school books your child already uses, finds where to start, and gives clues
+            instead of handing over answers. A parent stays in charge.
+          </p>
+          <p class="muted">
+            The first family beta is open for requests for Grades 5 and 7. Other grades are welcome on the
+            form, so we can plan what comes next.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#join">Join the waitlist</a>
+            <a class="btn btn-ghost" href="#see-a-lesson">See a lesson</a>
+          </div>
+          <ul class="chips">
+            <li>No ads</li>
+            <li>Parent-managed accounts</li>
+            <li>A unique PIN for each child</li>
+            <li>CBSE syllabus, school books your child uses</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <div class="glow" aria-hidden="true"></div>
+          <img
+            class="genie"
+            src="/img/genie/genie-wave.svg"
+            width="256"
+            height="252"
+            alt="Genie, the blue Genie Payil tutor, waving hello."
+            decoding="async"
+            fetchpriority="high"
+          />
+          <ul class="callouts">
+            <li>Clues, not answers<span>Genie nudges, your child thinks.</span></li>
+            <li>Reads lessons aloud<span>Voice is on only when a parent turns it on.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-band" id="see-a-lesson">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>See a lesson before you apply.</h2>
+          <p class="lead">
+            Real screens from the family beta. Children pick a fun nickname, so no full name is ever needed.
+          </p>
+        </div>
+        <ul class="phones">
+          <li>
+            <figure class="phone-frame">
+              <img src="/img/screens/welcome-sm.webp" width="520" height="1125" loading="lazy" decoding="async"
+                alt="The welcome screen: Genie asks what to call the child, with nickname choices such as Star, Rocket and Tiger." />
+            </figure>
+            <p class="phone-cap">Pick a nickname</p>
+          </li>
+          <li>
+            <figure class="phone-frame">
+              <img src="/img/screens/lesson-sm.webp" width="520" height="1125" loading="lazy" decoding="async"
+                alt="A maths lesson on lakhs and crores: Genie asks a question, with a Clue button and a box to ask Genie about the lesson." />
+            </figure>
+            <p class="phone-cap">Learn with clues</p>
+          </li>
+          <li>
+            <figure class="phone-frame">
+              <img src="/img/screens/chapters-sm.webp" width="520" height="1125" loading="lazy" decoding="async"
+                alt="The chapter chooser for Grade 7 maths, showing numbered chapter tiles on a green board." />
+            </figure>
+            <p class="phone-cap">Choose a chapter</p>
+          </li>
+        </ul>
+        <p class="lesson-note">Screens from the private family beta, shown with a sample nickname.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From the waitlist to the right starting lesson.</h2>
+          <p class="lead">
+            A parent applies, a child gets their own PIN, and a short placement check finds where to begin.
+            The tutor stays with them when they get stuck.
+          </p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>A parent applies</h3>
+            <p>
+              Join the waitlist on this page. If a place is approved, we personally send you an invite link,
+              for example on WhatsApp or by message. You set a password, give consent, and add each child with
+              their own PIN. Children do not need an email address.
+            </p>
+          </li>
+          <li>
+            <h3>A placement check</h3>
+            <p>
+              The first time a child opens a subject, a short “what do you already know” check sets the
+              starting lesson. Lessons they already know are marked skipped.
+            </p>
+          </li>
+          <li>
+            <h3>Clues, not answers</h3>
+            <p>
+              The tutor helps the child think the step through, rather than handing over the answer. Voice can
+              read the lines aloud, including praise that uses the child’s nickname.
+            </p>
+          </li>
+          <li>
+            <h3>A parent dashboard</h3>
+            <p>
+              See progress, time spent, streaks and recent activity, switch voice on or off, and manage each
+              child’s profile from one parent account.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Why families choose it</p>
+          <h2>Built around how children actually learn.</h2>
+        </div>
+        <div class="bento">
+          <article class="tile tile-clue">
+            <div>
+              <h3>Teaches with clues</h3>
+              <p>When a child is stuck, Genie nudges the next step instead of handing over the answer.</p>
+              <p class="sample-clue"><b>Example clue:</b> Think of 1,00,000 as one hundred thousand. How many zeros do you see?</p>
+            </div>
+            <img src="/img/genie/genie-think.svg" width="256" height="252" alt="" loading="lazy" decoding="async" />
+          </article>
+          <article class="tile">
+            <h3>Starts at the right lesson</h3>
+            <p>A short check finds what your child already knows, so they skip repeats and practise what is new.</p>
+          </article>
+          <article class="tile">
+            <h3>Your child’s school books</h3>
+            <p>Practice follows the books your child uses in class. We do not copy textbook passages.</p>
+          </article>
+          <article class="tile tile-gold">
+            <h3>Read aloud</h3>
+            <p>Lessons can be read aloud. A parent switches voice on or off from the dashboard.</p>
+          </article>
+          <article class="tile">
+            <h3>Parent in charge</h3>
+            <p>One parent account holds each child’s profile, PIN and progress. No ads, ever.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section subjects" id="subjects">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Subjects and grades</p>
+          <h2>Grades 5 and 7 are open for the first beta.</h2>
+          <p class="lead">
+            Practise the lessons in your child’s school book, one clear step at a time, with a parent in
+            control. Lessons follow the CBSE syllabus, practised through the school books your child uses. We
+            cite official curricula for alignment. We do not copy textbook passages.
+          </p>
+        </div>
+        <div id="supported-books">
+          {/* One list per grade, generated from src/data/launch-catalogue.json so the page, the
+              status words and the FAQ cannot drift apart. EVS is retired (D4). */}
+          <fieldset class="grade-tabs">
+            <legend class="sr-only">Choose a grade to see its books</legend>
+            {gradesOnPage.map((grade, i) => (
+              <input type="radio" name="grade-tab" id={`grade-${grade}`} checked={i === 0} />
+            ))}
+            <div class="tabbar">
+              {gradesOnPage.map((grade) => (
+                <label for={`grade-${grade}`}>Grade {grade}</label>
+              ))}
+            </div>
+            {gradesOnPage.map((grade) => (
+              <ul class={`grade-panel panel-${grade}`}>
+                {catalogue.entries.filter((entry) => entry.grade === grade).map((entry) => (
+                  <li
+                    class="subject-row"
+                    data-catalogue-row
+                    data-id={entry.id}
+                    data-grade={entry.grade}
+                    data-subject={entry.subject}
+                    data-books={entry.books.map((b) => b.title).join(" | ")}
+                    data-publishers={entry.books.map((b) => b.publisher).join(" | ")}
+                    data-status={entry.status}
+                  >
+                    <span class="subject-text">
+                      <strong>{entry.subject}</strong>
+                      {/* Title on one line, publisher on the next, so narrow screens do not break titles mid-word.
+                          No book named yet (Hindi, Grade 7 Computer Science): nothing is shown, no placeholder text. */}
+                      {entry.books.map((b) => (
+                        <span class="book-line">{b.title}<span class="book-pub">{b.publisher}</span></span>
+                      ))}
+                    </span>
+                    <span class={`tag ${statusClass[entry.status]}`}>{entry.status}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </fieldset>
+          <div class="subjects-foot">
+            <p class="updated">Last updated: <time datetime={catalogue.lastUpdated}>{catalogue.lastUpdatedLabel}</time></p>
+            <p class="legend-title" id="status-legend-title">What each status means</p>
+            <dl class="status-legend" aria-labelledby="status-legend-title">
+              {catalogue.statusLegend.map((item) => (
+                <div class="status-legend-item">
+                  <dt><span class={`tag ${statusClass[item.status]}`}>{item.status}</span></dt>
+                  <dd>{item.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <div class="later-note">
+          <h3>Grade 8, then more</h3>
+          <p class="muted">
+            Grade 8 is next on the plan, then further grades so neighbourhood children can join too. If your
+            child is in another grade, please still tell us on the waitlist form. That helps us choose what to
+            build next.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="our-name">
+      <div class="wrap name-band">
+        <div class="name-copy">
+          <p class="eyebrow">Our name</p>
+          <h2>Payil speaks to learning and practice.</h2>
+          <p>
+            <span class="tamil-line" lang="ta">பயில்</span> (<em>payil</em>) comes from Tamil, where it is close
+            to the words for learning and practice. We chose it as a nod to our founders’ heritage and to the
+            simple idea that learning is something you do, not only something you hear about.
+          </p>
+          <p>
+            The product welcomes every learner. English is used on this website. The name keeps that origin
+            without limiting who it is for.
+          </p>
+        </div>
+        <img
+          src="/img/heritage/scroll-banner.webp"
+          width="1665"
+          height="392"
+          alt="A maroon scroll with the Tamil line ‘Learning is a journey. We walk it with you,’ beside a gold temple and palm trees."
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <section class="section subjects" id="safety">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Safety and privacy</p>
+          <h2>Built for children, with a parent in charge.</h2>
+          <p class="lead">
+            The family beta is offered through parents, not directly to children. You apply, and if a place
+            is approved you receive a link to create your account and add your children.
+          </p>
+        </div>
+        <div class="safe">
+          <article>
+            <h3>No ads</h3>
+            <p>
+              There are no advertisements in the tutor, and this website uses no third-party advertising or
+              analytics trackers. We will not sell children’s data.
+            </p>
+          </article>
+          <article>
+            <h3>Parent-controlled accounts</h3>
+            <p>
+              The parent holds the family account, adds each child, and sees progress on the parent dashboard.
+              A child cannot open a new family account on their own.
+            </p>
+          </article>
+          <article>
+            <h3>A unique PIN for each child</h3>
+            <p>
+              Children use a nickname and their own PIN to pick “who’s learning today?” on a shared device. We
+              do not ask a child for an email address.
+            </p>
+          </article>
+          <article>
+            <h3>Privacy, in plain words</h3>
+            <p>
+              We collect only what we need to run the tutor and the beta, and we treat children’s data with
+              extra care, with India’s Digital Personal Data Protection Act, 2023 in mind, including parental
+              consent. Read the <a href="/privacy/">privacy policy</a>. The <a href="/terms/">terms of use</a>
+              are still a draft and need legal review before families outside the private beta are invited.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="after-the-beta">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What comes next</p>
+          <h2>After the first beta.</h2>
+          <p class="lead">Prices have not been announced, and no payment is taken on this website.</p>
+        </div>
+        <div class="road">
+          <article class="now">
+            <span class="when">Open for requests</span>
+            <h3>Family beta</h3>
+            <ul>
+              <li>Grades 5 and 7</li>
+              <li>A limited first group of families</li>
+              <li>Invites sent personally by us</li>
+            </ul>
+          </article>
+          <article>
+            <span class="when">Planned</span>
+            <h3>More grades</h3>
+            <ul>
+              <li>Grade 8 is next, then further grades</li>
+              <li>Tell us your child’s grade on the form</li>
+            </ul>
+          </article>
+          <article>
+            <span class="when">On the roadmap</span>
+            <h3>Later plans</h3>
+            <ul>
+              <li>A free practice version, without the AI tutor</li>
+              <li>Optional Super Learner plans</li>
+            </ul>
+          </article>
+        </div>
+        <p class="schools-note" id="schools">
+          For schools: the first beta is for families, through parents. Classroom tools and school agreements
+          are not available yet. If you represent a school, you are welcome to join the waitlist and name your
+          institution in the form. We will write only when there is something concrete to share.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="join">
+      <div class="wrap">
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <img src="/img/genie/genie-cheer.svg" width="256" height="252" alt="" loading="lazy" decoding="async" />
+            <h2>Request a beta place.</h2>
+            <p>
+              A limited first group of families, chosen through parents. Start with three details here. The
+              next step asks for your child’s grade and your consent. No payment is taken.
+            </p>
+          </div>
+          {/* First step only: it copies these values into the full form below (site.js). Nothing is sent from here,
+              and the inputs have no name attribute, so nothing can reach the address bar either. */}
+          <form class="teaser" data-teaser novalidate>
+            <label>Your name <input id="t-name" type="text" autocomplete="name" maxlength="60" /></label>
+            <label>Email <input id="t-email" type="email" autocomplete="email" inputmode="email" maxlength="120" /></label>
+            <label>City <input id="t-city" type="text" autocomplete="address-level2" maxlength="80" /></label>
+            <button class="btn btn-gold" type="submit">Continue to the request</button>
+            <p class="hint">Nothing is sent yet. You review everything before you submit.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="waitlist">
+      <div class="wrap beta-grid">
+        <div class="beta-copy">
+          <p class="eyebrow">Join the waitlist</p>
+          <h2>Tell us about your family.</h2>
+          <p>
+            After you submit this form, we keep your request so we can consider your family for the beta. If a
+            place is approved, we personally send you an invite link, for example on WhatsApp or by message, so
+            you can set a password, give consent, and add each child with a unique PIN. Email updates are coming
+            later.
+          </p>
+          <p>
+            Grades 5 and 7 are open in the first beta. You can still tell us if you have children in other
+            grades. That helps us plan the next rounds.
+          </p>
+          <ul>
+            <li>Limited seats. A place is not guaranteed.</li>
+            <li>No payment is taken on this website.</li>
+            <li>We will not ask for a child’s full name or a child email address on this form.</li>
+            <li>You can write to us at <a href="mailto:ceo@payil.brn.co.in">ceo@payil.brn.co.in</a> to withdraw your interest at any time.</li>
+          </ul>
+        </div>
+        <WaitlistForm />
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions parents usually ask.</h2>
+        </div>
+        <div class="faq">
+          {faq.map(([q, a]) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
